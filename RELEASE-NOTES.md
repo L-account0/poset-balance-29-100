@@ -1,6 +1,6 @@
 # A lower bound of 29/100 for the balance of every finite nonchain
 
-[Zenodo archive for v1.0.0](https://doi.org/10.5281/zenodo.25160573)
+[Zenodo archive for v1.0.0](https://doi.org/10.5281/zenodo.25160573) · [Verifier ZIP from the v1.0.0 tag](https://raw.githubusercontent.com/L-account0/poset-balance-29-100/v1.0.0/Poset-balance-29-100.zip)
 
 Luke · Version 1.0.0
 
@@ -20,7 +20,7 @@ python3 -B audit_poset_029_helpers.py
 The PDF carries a detached OpenPGP signature. The primary key fingerprint is
 `82C665A0F85E0FFA1735B4ECC631F3C6C291455A`.
 
-## SHA-256
+## SHA-256 for the archived v1.0.0 files
 
 ```text
 815efd18cea9be90826ac8a0f612424c2e438d150ca7c02b834dd54346443692  audit_poset_029_helpers.py

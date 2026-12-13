@@ -1,4 +1,4 @@
-"""Exact certificates for the displacement argument at 174/625."""
+"""One-step variance and transform bounds used by the 29/100 verifier."""
 
 from fractions import Fraction as F
 

@@ -1,4 +1,4 @@
-"""Exact rational checks for the cutoff-free 139/500 balance bound."""
+"""Packed heights and rational enclosures used by the 29/100 verifier."""
 
 from fractions import Fraction as F
 from functools import cache

@@ -1,6 +1,6 @@
 # A lower bound of 29/100 for the balance of every finite nonchain
 
-[Zenodo archive for v1.0.0](https://doi.org/10.5281/zenodo.25160573)
+[Zenodo archive for v1.0.0](https://doi.org/10.5281/zenodo.25160573) · [Verifier ZIP from the v1.0.0 tag](https://raw.githubusercontent.com/L-account0/poset-balance-29-100/v1.0.0/Poset-balance-29-100.zip)
 
 [Paper (PDF)](poset-balance.pdf) · [LaTeX source](poset-balance.tex) · [Verification record](VERIFICATION.txt) · [Arithmetic audit](AUDIT.md)
 
