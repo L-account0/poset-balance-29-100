@@ -1,5 +1,7 @@
 # A lower bound of 29/100 for the balance of every finite nonchain
 
+[Zenodo archive for v1.0.0](https://doi.org/10.5281/zenodo.25160573)
+
 [Paper (PDF)](poset-balance.pdf) · [LaTeX source](poset-balance.tex) · [Verification record](VERIFICATION.txt) · [Arithmetic audit](AUDIT.md)
 
 Let $P$ be a finite partially ordered set that is not a chain, and let $f$ be a uniformly random linear extension. The paper gives a computer-assisted proof that some pair $x,y$ satisfies

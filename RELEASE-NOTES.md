@@ -1,5 +1,7 @@
 # A lower bound of 29/100 for the balance of every finite nonchain
 
+[Zenodo archive for v1.0.0](https://doi.org/10.5281/zenodo.25160573)
+
 Luke · Version 1.0.0
 
 For every finite nonchain, some pair of elements has each of its two relative
