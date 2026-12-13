@@ -1,0 +1,1004 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Luke},pdfcreator={},pdfproducer={},pdftitle={A lower bound of 29/100 for the balance of every finite nonchain}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\dd}{\,\mathrm d}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\title{A lower bound of \(29/100\) for the balance\\of every finite nonchain}
+\author{Luke}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite partially ordered set that is not a chain has two elements
+whose two relative orders each occur in more than \(29\%\) of its linear
+extensions. We give a computer-assisted proof. Under the opposite
+assumption, five consecutive elements at a maximum of expected rank
+displacement have a prescribed order relation. We count extensions in
+which the second element is followed immediately by an outside element
+incomparable with all five. An order-polytope estimate converts this count
+into a bound on the displacement of the first element. The resulting
+upper bound for the normalized displacement is \(239449/240000<1\).
+Four finite certificates use only integer and rational arithmetic.
+\end{abstract}
+
+\section{The balance constant}
+
+Let \(P\) be a finite poset on \(n\) elements. Write \(f\) for a uniformly
+chosen linear extension, viewed as a rank function with values in
+\(\{1,\ldots,n\}\). Its balance constant is
+\[
+ \delta(P)=\max_{x\ne y}\min\{\PP(f(x)<f(y)),\PP(f(y)<f(x))\}.
+\]
+The \(1/3\)--\(2/3\) conjecture asks whether every finite nonchain has
+\(\delta(P)\ge 1/3\).
+
+\begin{theorem}\label{thm:main}
+Every finite nonchain \(P\) has a pair \(x,y\) satisfying
+\[
+             \frac{29}{100}<\PP(f(x)<f(y))<\frac{71}{100}.
+\]
+\end{theorem}
+
+Kahn and Saks~\cite{KS} obtained the bound \(3/11\).
+Brightwell, Felsner and Trotter~\cite{BFT} raised it to
+\((5-\sqrt5)/10\), and Aires, Chan, Pak and Panova~\cite{ACPP}
+proved a uniform positive improvement. We use the packed sequences
+of~\cite{KS,BFT}, the order-polytope viewpoint of~\cite{ACPP},
+the displacement and analytic methods of Peng and Wu~\cite{PW},
+and Aguilera's treatment of the first positive spacing~\cite{Agu}.
+
+The choice of two different reference elements is central to the proof.
+At a maximum of displacement the first element provides tight constraints
+on mean rank differences. At the second element we can bound an adjacency
+probability by keeping track of the occupants of exterior positions.
+Moving between the two costs a small additive term in a mean gap.
+We retain this term throughout the analytic estimates.
+
+All terminating decimals denote exact rational numbers. The verification
+files are listed in Section~\ref{sec:verify}. No restriction on the size,
+width or span of incomparable pairs is imposed.
+
+\section{Height order and the main argument}\label{sec:main}
+
+Assume throughout the proof that \(P\) is a finite nonchain and
+\(\delta(P)\le a=.29\). For any incomparable pair, orient it as \(u,v\)
+so that, with \(D=f(v)-f(u)\),
+\[
+ p=\PP(D<0)\le a,\qquad t=\PP(D=-1)/p.
+\]
+Both orders occur and swapping adjacent elements gives
+\(\PP(D=1)=\PP(D=-1)>0\). Indeed a linear extension with the relation
+\(u<v\) imposed can place them consecutively since that new relation
+is a cover.
+
+\subsection{Two bounds on rank differences}
+
+The packed-height estimate of~\cite[Lemmas 2.1--2.3]{BFT} gives
+\begin{equation}\label{eq:packed}
+ \E D\ge H(p,t)\ge H(a,t)\ge H(a,1)=g_0=.905 .
+\end{equation}
+For precision, let \(A_k=(1+t)^{k-1}(1+2t)\) and
+\(B_k=(1+t)^{k-1}(1+2t+2t^2)\). Choose the least \(k\ge1\) with
+\(1/p\le B_k\). Equations (2.9)--(2.10) of~\cite{BFT} read
+\[
+ H(p,t)=
+ \begin{cases}
+ k+1-p(1+t)^{k+1}/t,&1/p\le A_k,\\
+ k+\frac32-p(1+t)^{k-1}(4t^2+5t+2)/(2t),&1/p>A_k .
+ \end{cases}
+\]
+At fixed \(t\) the pieces are continuous with negative slopes in \(p\).
+The exceptional range for monotonicity in \(t\) is absent since
+\(a<1-1/\sqrt2\). The checker uses \(A_k<B_k<A_{k+1}\) and
+\(1/p>A_1\). It finds the least \(k\) with \(1/p\le A_{k+1}\),
+then uses the second formula at \(k\) or the first at \(k+1\).
+
+Heights \(h(v)=\E f(v)\) are consequently distinct, and listing
+\(v_1,\ldots,v_n\) by increasing height gives the majority order.
+Comparable pairs have mean gap at least one. Every reversal of this list
+has probability at most \(a\).
+
+Conditional on \(D<0\), the law is uniform on the extensions obtained
+by imposing \(v<u\). The masses of \(-D\) are log-concave by
+Kahn--Saks~\cite[Theorem 2.5]{KS}. The support is an interval starting
+at one, since adjacent incomparable swaps connect all extensions of
+the augmented poset and change this positive gap by at most one.
+The ratio of a tail to its leading mass is a sum of products of
+successive mass ratios, hence is nonincreasing. The ratio of successive
+tails is therefore nonincreasing as well. In particular
+\begin{equation}\label{eq:surv}
+ \PP(D\le-j-1)\le(1-t)\PP(D\le-j),\qquad j\ge1 .
+\end{equation}
+
+\subsection{Four estimates and the contradiction}
+
+Put \(d_i=h(v_i)-i\) and \(M=\max_i|d_i|\). Passing to the dual
+negates and reverses the displacements. Choose the orientation in which
+the maximum equals \(M\), and let \(m\) be its rightmost occurrence.
+Write \(u_i=v_{m+i}\) when defined, \(x=u_0\), \(y=u_1\).
+We establish the following estimates in the indicated sections.
+
+\begin{enumerate}
+\item Section~\ref{sec:boundary} gives \(M\ge M_0=6/5\).
+\item Section~\ref{sec:path} gives \(m+4\le n\), and among the five labels
+\begin{equation}\label{eq:path}
+       u_i<_P u_j\quad\Longleftrightarrow\quad j\ge i+2.
+\end{equation}
+\item Let \(W\) consist of elements later than \(u_4\) in height order
+and incomparable with each of the five labels. Section~\ref{sec:outside}
+gives
+\begin{equation}\label{eq:outside}
+ Q=\PP\bigl(\exists w\in W:\ f(w)=f(y)+1\bigr)<.0234 .
+\end{equation}
+\item Sections~\ref{sec:analytic}--\ref{sec:ratio} show that for every
+\(w\paral y\) later than \(y\) in height order,
+\begin{equation}\label{eq:ratio}
+ \PP(f(w)<f(y))<\rho M\PP(f(w)=f(y)+1),\qquad \rho=53/2 .
+\end{equation}
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from the four estimates]
+For a fixed extension, \(f(x)-m\) is at most the number of labels later
+than \(x\) in height order that precede it in the extension.
+Those at or after \(y\) in the extension contribute at most
+\((f(x)-f(y))_+\). Each remaining label precedes both \(x\) and \(y\).
+By~\eqref{eq:path} it lies beyond the block in height order. It cannot
+be below any block label by height order, nor above any of them since
+each block label is \(x,y\) or above \(x\). Hence it belongs to \(W\).
+Taking expectations gives
+\begin{equation}\label{eq:split}
+ M\le \E(f(x)-f(y))_++\sum_{w\in W}\PP(f(w)<f(y)).
+\end{equation}
+The mean gap from \(x\) to \(y\) is at most one by maximality.
+Since \(H(a,.64)=1.001291>1\), its reverse adjacency fraction exceeds
+\(.64\). Summing~\eqref{eq:surv} bounds the first term by \(a/.64\).
+The adjacency events in~\eqref{eq:ratio} are disjoint over \(W\).
+Dividing~\eqref{eq:split} by \(M\) now yields
+\[
+ 1\le \frac{a}{.64 M}+\rho Q
+   <\frac{.29}{.64\cdot1.2}+26.5\cdot.0234
+   =\frac{239449}{240000}<1.\qedhere
+\]
+\end{proof}
+
+\section{Displacement at the boundary}\label{sec:boundary}
+
+We give the slightly more general boundary estimate to distinguish strict
+and weak probability caps. In this section only, assume
+\(.29\le c\le .30\) and \(\delta(P)<c\). Use majority order for the
+indices. It is a linear extension, since a directed triangle would
+force a reversal of at least one edge in every extension, whereas the
+sum of its reversal probabilities is less than \(3c<1\).
+
+\begin{proposition}\label{prop:boundary}
+Let \(i,t\) be the first and last indices \(r\) with
+\(v_r\paral v_{r+1}\). Set \(m_c=1.2-56.1(c-.29)\).
+There are indices \(j,k\) with
+\[
+ 1\le j-i\le4,\quad 1\le t+1-k\le4,\qquad
+ d_j>m_c,\quad d_k<-m_c.
+\]
+In particular, under the weak cap \(\delta(P)\le .29\), we have
+\(M\ge1.2\) by taking \(c\downarrow .29\).
+\end{proposition}
+
+\subsection{Deleting one label}
+
+Such an \(i\) exists by transitivity. In this section write \(x=v_i\),
+\(y=v_{i+1}\), followed when available by \(z,w,v\). The initial chain
+\(H=(v_1,\ldots,v_{i-1})\) lies below \(x\).
+Suppose all available displacements at offsets 1 through 4 are at most
+\(m_c\). Write \(D(u)\) for the strict predecessor set.
+
+For \(u=v_{i+r}\) with \(D(u)\subseteq H\), put \(s_u=i-|D(u)|\).
+Delete \(u\) and condition on the remaining word. The \(K\) allowable
+insertion slots are consecutive and equiprobable. At least \(s_u-1\)
+members of \(H\) after the initial segment \(D(u)\) precede \(x\).
+Thus the conditional probability \(p_f\) of \(u\) preceding \(x\)
+is at least \(\min(1,s_u/K)\), allowing for the possibility that all
+slots precede \(x\). Consequently
+\[
+ K+(s_u/c^2)p_f\ge 2s_u/c
+\]
+by arithmetic--geometric means for \(K\ge s_u\), and \(c<1/2\)
+otherwise. Since \(\E p_f<c\), we get \(\E K>s_u/c\).
+The conditional mean rank is at least \(|D(u)|+(K+1)/2\). Hence
+\begin{equation}\label{eq:slot}
+ d_{i+r}>\bigl(1/(2c)-1\bigr)s_u+1/2-r.
+\end{equation}
+If \(D(z)=H\cup\{x\}\) and \(u\) is later than \(z\), comparison with
+\(z\) instead of \(x\) gives one more slot in the count, improving
+the right side by \(1/(2c)\).
+
+We obtain \(s_y\le2\), and \(s_z\le3\) if \(D(z)\subseteq H\).
+When \(D(z)=H\cup\{x\}\), any of \(w,v\) with predecessors confined to
+\(H\) satisfies \(s_u\le4\). Indeed substitute \((s_u,r)=(3,1),(4,2)\)
+and \((5,4)\), respectively, with the improvement in the last case.
+The lower bounds exceed \(m_c\) at \(c=.29\), and their differences
+from \(m_c\) increase since \(6/(2\cdot .29^2)<56.1\).
+
+\subsection{Choosing the marks}
+
+Select marks \(a_0,\ldots,a_{q-1}\) in reference order and an initial
+chain \(C\) so that their union is an ideal. All marks except possibly
+the target \(a_{q-1}\) are above all of \(C\). Let \(b\) bound the
+number of members of \(C\) missing from the target's predecessors,
+with \(b=0\) unless specified. A predecessor mask has bit \(j\) set
+for a predecessor \(a_j\) among the marks, starting with bit zero.
+An asterisk denotes any ideal of the preceding marks.
+
+The label \(z\) exists. Otherwise, whenever \(x\) precedes \(y\) they
+occupy the last two ranks, and swapping gives reversal probability
+at least \(1/2\). The following cases use~\eqref{eq:slot}.
+\begin{itemize}
+\item If \(s_y=2\), mark the last member of \(H\), then \(x,y,z\),
+and take the rest of \(H\) as \(C\). The masks are \((0,1,0,*)\).
+For an empty final mask take \(b=1\).
+\item If \(s_y=1\), use \(C=H\) and mark \(x,y,z\), with masks
+\((0,0,*)\). For an empty final mask take \(b=2\). Defer mask 1.
+\item In the deferred case \(D(z)=H\cup\{x\}\). There must be a
+fourth label \(w\), since the terminal three labels alone have balance
+\(1/3\) and follow \(H\). For \((0,0,1,*)\) with last mask \(0,2,5,7\),
+keep these four marks, taking \(b=3\) for mask 0.
+\item For fourth mask 1 or 3 a fifth label \(v\) must exist. Otherwise
+\(z,w\) are symmetric for mask 1, or \(y\) precedes \(x\) in two of
+five terminal orders for mask 3. For a nonempty fifth mask keep all
+five marks. For an empty fifth mask omit \(w\), using \(x,y,z,v\)
+with masks \((0,0,1,0)\) and \(b=3\). Their union with \(C\) is still
+an ideal because \(w\) is not a predecessor of \(v\).
+\end{itemize}
+These rules give 29 distinct rows. The verifier enumerates the ideals
+and checks equality with the set of rows carrying weights.
+
+\subsection{Conditioning on the exterior word}
+
+For each row the verifier supplies nonnegative integers \(10\lambda_r\)
+for \(0\le r<q-1\), with \(0<\sum_r\lambda_r\le56.1\). Put \(e=1\)
+for the row \((0,0,1,0)\), and zero otherwise. Define
+\[
+ \begin{aligned}
+ U&= f(a_{q-1})-|C|-q+
+    \sum_r\lambda_r\ind_{\{f(a_{r+1})<f(a_r)\}},\\
+ T&=1.2+.29\sum_r\lambda_r+e.
+ \end{aligned}
+\]
+It suffices to show \(\E U\ge T\). The target's index is at most
+\(|C|+q+e\), so its displacement would exceed
+\(1.2-(c-.29)\sum_r\lambda_r\ge m_c\), contradicting our assumption.
+
+If the target occurs before completion of \(C\), its rank is at least
+\(|C|-b+1\) and the last comparison is reversed. For the three
+possible rows the checker verifies
+\(\lambda_{q-2}-(q-1)-b\ge T\).
+
+Otherwise condition on the exterior word obtained by deleting the marks
+and on all marks following \(C\). Let \(t_0\) count exterior elements
+outside \(C\) before completion of \(C\), with \(t_0=0\) for empty \(C\).
+Number the remaining exterior gaps from zero, starting just after \(C\).
+Mark \(a_r\) can occupy gaps \(0\le g_r<A_r\) up to and including the
+gap before its first exterior successor, or the last gap if there is
+none. The ideal condition excludes other exterior restrictions.
+In every nonempty fiber the \(A_r\) are positive and order-preserving.
+
+Each completion corresponds uniquely to an internal extension \(\sigma\)
+of the marks and gaps weakly increasing in that order subject to the
+cutoffs. With zero-based position \(\pi_\sigma\), put
+\[
+ c_\sigma=\pi_\sigma(q-1)-q+1+
+ \sum_r\lambda_r\ind_{\{\pi_\sigma(r+1)<\pi_\sigma(r)\}} .
+\]
+Then \(U=t_0+g_{q-1}+c_\sigma\). The integer
+\(L=\lceil T-\min_\sigma c_\sigma\rceil\) lies between 1 and 19
+for every row. If \(g_{q-1}\ge L\) the claim holds pointwise.
+
+For the remaining completions fix the ideal \(I\) of marks with gap
+less than \(L\), containing the target, and fix the order and gaps of
+its complement. Every extension \(\pi\) of \(I\) and every weakly
+increasing gap assignment below \(B_r=\min(A_r,L)\) now occur once.
+For scoring put the complement in reference order after \(\pi\),
+forming \(\widehat\pi\). This only drops nonnegative fees internal to
+the complement. Since \(t_0\ge0\), it suffices to check
+\[
+ \sum_{\pi}\ \sum_{\text{allowed gaps in }I}
+        (c_{\widehat\pi}+g_{q-1}-T)\ge0
+\]
+for all such ideals and all order-preserving \(B\in\{1,\ldots,L\}^I\).
+
+If every constant term is nonnegative the check is immediate.
+Otherwise the verifier counts partial assignments ending at each gap
+and sums the target gap over them. For a new gap \(g\), add previous
+entries through \(g\), including \(g\) times the new count in the
+second sum when placing the target. Scaling scores by 1000, the
+integer check covers \(250{,}250\) cutoff vectors. This proves the
+positive assertion of Proposition~\ref{prop:boundary}. Applying it to
+the dual proves the negative assertion.\hfill\(\square\)
+
+\section{Five consecutive labels}\label{sec:path}
+
+Return to the weak cap \(a=.29\) and the notation of Section~\ref{sec:main}.
+Adjoin a chain of four new elements above everything. All original
+displacements are unchanged and the new ones are zero. Since \(M>0\),
+this provides a block \(u_0,\ldots,u_4\) at the same rightmost maximum.
+The first gap is less than one because \(d_{m+1}<d_m\), so
+\(u_0\paral u_1\). We will show that all four neighboring pairs are
+incomparable. This will also prove that none of the five were adjoined.
+
+\subsection{Scores from height bounds}
+
+Write \(D_{ij}=f(u_j)-f(u_i)\) for \(i<j\).
+Maximality gives \(h(u_j)\le h(u_0)+j\), while~\eqref{eq:packed}
+gives \(h(u_i)\ge h(u_0)+g_0 i\). Hence
+\[
+ \E D_{ij}\le c_{ij}=j-g_0 i .
+\]
+The following entries satisfy \(H(a,r_{ij})>c_{ij}\).
+For an incomparable pair its reverse adjacency fraction thus exceeds
+\(r_{ij}\).
+\begin{center}
+\begin{tabular}{@{}l*{10}{c}@{}}
+\toprule
+\(ij\)&01&12&23&34&02&13&24&03&14&04\\
+\(r_{ij}\)&.64&.51&.42&.35&.17&.16&.15&.09&.09&.07\\
+\bottomrule
+\end{tabular}
+\end{center}
+Define
+\[
+ A_{ij}=(D_{ij})_+-\ind_{\{D_{ij}\le-1\}}-\ind_{\{D_{ij}\le-2\}}
+                 -\ind_{\{D_{ij}\le-3\}}/r_{ij}.
+\]
+By~\eqref{eq:surv} the sum of the negative tail probabilities from
+level three onward is at most \(\PP(D_{ij}\le-3)/r_{ij}\).
+Thus \(\E A_{ij}\le \E D_{ij}\), with equality for comparable pairs.
+
+\subsection{Cells, swaps and averaging}\label{sec:cells}
+
+For the first \(k\) labels of the block, \(3\le k\le5\), record their
+order \(\pi\) in the extension and the \(k-1\) successive rank gaps \(g_j\)
+in that order, capped at three. All indices start at zero.
+Call this pair a cell and denote its indicator by \(I(\pi,g)\).
+If \(g_j=2\) there is exactly one intervening label. It can swap with
+at least one endpoint. Otherwise it would be strictly between them in
+\(P\), hence between them in height order, and would itself belong to
+the block of \(k\) consecutive labels, a contradiction.
+
+Swap left if possible and right otherwise. In the left target \(g^-\),
+replace \(g_j\) by one and increase \(g_{j-1}\) by one, capped at three,
+if present. Use \(g_{j+1}\) for the right target \(g^+\).
+Each direction is injective, since one recovers the original word by
+swapping the specified endpoint back. Thus
+\begin{equation}\label{eq:swap}
+ \E\big[I(\pi,g)-I(\pi,g^-)-I(\pi,g^+)\big]\le0 .
+\end{equation}
+Coincident targets are counted twice.
+
+For fixed gaps, partition chronological positions into runs joined by
+unit gaps. An orbit consists of the permitted orders with the same
+set of labels in each run. Even conditional on the exact block ranks
+and all exterior occupants, these orders are equiprobable in a nonempty
+fiber. Each run occupies consecutive ranks and can be permuted into
+any permitted internal order without changing a comparison with the
+outside. We can therefore average scores within each orbit.
+
+\subsection{Excluding the alternatives}
+
+The file \file{poset_peak_path_costs.json} indexes a case by \(k\)
+followed by the lexicographically ordered pairs \(ij\) of strict
+relations, including transitive ones. Within a case the keys below
+specify a positive integer combination of terms.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Key & Term\\
+\midrule
+\(\mathtt p ij\) & \(\ind_{\{D_{ij}<0\}}-a\)\\
+\(\mathtt g ij\mathtt{::}l\) &
+\(\ind_{\{D_{ij}<-l\}}-(1-r_{ij})\ind_{\{D_{ij}\le-l\}}\), \(l=1,2\)\\
+\(\mathtt m ij\) & \(A_{ij}-c_{ij}\)\\
+\(\mathtt b j\) & \(\sum_{i=0}^{j-1}A_{i,i+1}-j\)\\
+\(\mathtt s\pi g j\) & Swap difference in~\eqref{eq:swap}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows are used for incomparable pairs. Every term has
+nonpositive expectation, using telescoping for the fourth row.
+Capping gaps can only decrease the score, since every altered absolute
+distance remains at least three and only positive parts can change.
+
+Starting with \(u_0\paral u_1\), the checker appends each possible
+predecessor ideal for the next label. At three labels it excludes three
+of four cases, leaving \(02\). At four it excludes four of six, leaving
+\(02,13\) with \(03\) optional. At five it excludes sixteen of seventeen.
+In each excluded case every orbit has strictly positive average score,
+contradicting nonpositive expectation. The minimum over \(11{,}131\)
+orbits is \(1/200\). The sole surviving relation set is
+\(\{02,03,04,13,14,24\}\), proving~\eqref{eq:path} in the original
+poset.
+
+\section{An exterior adjacency count}\label{sec:outside}
+
+Use the five-label cells of Section~\ref{sec:cells} with
+relation set~\eqref{eq:path}. In each gap of size at least two
+distinguish the first and last intervening positions, called sides
+0 and 1. Give each such slot a Boolean flag indicating that its
+occupant belongs to \(W\). At size two the two flags coincide.
+Write \(F_{j,s}\) for the indicator of the current cell multiplied
+by the flag at side \(s\) of gap \(j\), taking zero for a unit gap.
+Since \(y<_P u_3,u_4\), label \(y\) is never last. The indicator
+\(J\) of the event defining \(Q\) is the sum over cells of
+\(F_{\pi^{-1}(1),0}\).
+
+\subsection{Inequalities in the certificate}
+
+Six scalar terms occur. They are the two reversal terms for \(01,12\),
+the gap term
+\(\ind_{\{D_{01}\le-3\}}-.36\ind_{\{D_{01}\le-2\}}\),
+and \(D_{0j}-j\) for \(j=2,3,4\). These last three pairs are comparable,
+so their distances can only decrease under capping. All six terms have
+nonpositive expectation.
+
+The remaining keys start with a type, five order digits, four gap digits
+and the gap index \(j\). In each move take the indicated source minus the
+sum of its targets. The order stays unchanged except in type \(\mathtt r\).
+\begin{description}
+\item[Type \(\mathtt s\).] Use the gap-two swap~\eqref{eq:swap}.
+\item[Type \(\mathtt u\).] Restrict the same source to an intervening
+label outside \(W\), giving \(I-F_{j,0}\). In the left target the last
+slot of the preceding gap must be outside \(W\). In the right target
+the first slot of the following gap must be outside \(W\). Subtract
+the corresponding flag indicator from each target indicator when that
+gap exists. At a block end use the full target indicator.
+\item[Type \(\mathtt r\).] The final digits give a side \(s\) and a
+unit-gap index \(k\). Swap the labels at positions \(k,k+1\) when the
+new order is permitted. Use \(F_{j,s}\) at the source and at the target.
+This bijection preserves all exterior slots.
+\item[Type \(\mathtt f\).] The final digits give a side \(s\) and a
+direction \(a'\), left for 0 and right for 1. The slot of \(F_{j,s}\)
+must touch the endpoint on side \(a'\), with a neighboring gap on that
+side. Swap its marked occupant across this endpoint, which is legal by
+the definition of \(W\). The source gap shrinks from two to one, or
+from capped three to two or capped three. Increase the neighboring
+gap by one, capped at three. The target flag is on side \(1-a'\)
+of that gap. Sum over both possible target sizes when necessary.
+The two cells are disjoint, and the inverse in each is the specified
+adjacent swap.
+\end{description}
+These injections apply separately for each source. No disjointness of
+images across different inequalities is needed.
+
+\subsection{A lower bound for the score}
+
+Multiply the terms by the weights in \file{poset_exterior_costs.json}
+divided by \(10^7\), and subtract \(J\) from their sum to form \(S\).
+Then \(\E S\le-Q\). Within an orbit the chronological slots retain
+their occupants. The sum of the scores is a constant plus a linear
+combination of flags. After identifying the two flags at each gap of
+size two, a lower bound is the constant plus the sum of all negative
+coefficients, even if the minimizing assignment cannot occur.
+
+The verifier works in units of \(10^{-9}\). It checks 392 terms over
+405 orbits. Dividing each lower bound by the orbit size, the smallest
+value is \(-23367661/10^9\). Thus
+\[
+         Q\le-\E S\le .023367661<.0234 ,
+\]
+which proves~\eqref{eq:outside}.
+
+\section{Analytic comparisons}\label{sec:analytic}
+
+We give the details needed for~\eqref{eq:ratio}. The pivot,
+quantile comparisons and centered transform argument follow
+Peng and Wu~\cite[Sections 3--5]{PW}. The refinement at rank
+difference one follows Aguilera~\cite{Agu}.
+
+\subsection{The order polytope and a change of pivot}
+
+Choose \(Z\) uniformly in the scaled order polytope~\cite{Sta}
+\[
+ \{Z\in[0,n+1]^P: Z_u\le Z_v\ \text{whenever }u<_P v\}.
+\]
+Each extension has equal probability by congruence of the ordering
+simplices. Conditional on the extension, the \(n+1\) spacings including
+the two ends, divided by \(n+1\), have the Dirichlet distribution with
+all parameters one. Thus \(\E Z_u=h(u)\). Given a positive rank
+difference \(k\), the corresponding coordinate difference divided by
+\(n+1\) has distribution \(\operatorname{Beta}(k,n+1-k)\).
+Only \(k=1\) contributes to the right density at zero, with scaled
+value \(n/(n+1)\). For an incomparable pair adjacent swapping gives
+the same density from the left.
+
+Nonconstant one-dimensional projections have log-concave densities by
+Prékopa's theorem~\cite{Pre}. To compare differences meeting at \(v\),
+put \(b_v=-Z_v\) and \(b_i=Z_i-Z_v\) for \(i\ne v\). The Jacobian
+has absolute value one. The image is defined by bounds and difference
+inequalities \(b_i\le b_j+c\), preserved by coordinatewise minimum
+and maximum. Its indicator is log-supermodular. Apply the FKG
+inequality~\cite{FKG} on finite uniform grids in a containing box
+and pass to integrals by Riemann sums. Continuous increasing functions
+of the new coordinates have nonnegative covariance.
+
+Now \(Z_w-Z_v=b_w\) and \(Z_v-Z_u=-b_u\) have opposite monotonicities,
+as do their exponentials at a common parameter. Their covariances are
+nonpositive. Iterating along a path of distinct labels with differences
+\(X_i\) and total difference \(V\) gives
+\begin{equation}\label{eq:pivot}
+ \Var V\le\sum_i\Var X_i,\qquad
+ \log\E e^{-\lambda V}\le\sum_i\log\E e^{-\lambda X_i}.
+\end{equation}
+
+\subsection{Quantile estimates}
+
+Let \(V\) be a coordinate difference for an incomparable pair in height
+order, with mean \(\Delta>0\), standard deviation \(\sigma\), and density
+\(f_V\). Write
+\[
+ \begin{gathered}
+ p=\PP(V<0)=e^{-b},\qquad s=p/f_V(0),\qquad N=b-1+p,\\
+ d=1-2bp-p^2,\qquad D=d+Np(1-p)+p(1-p)^2(4-3p)/12,\\
+ F(t)=\int_0^1 e^{tv}\dd v .
+ \end{gathered}
+\]
+Here \(D\) denotes a variance factor. In this subsection \(p\le .29\).
+
+\begin{lemma}\label{lem:quant}
+For \(\lambda>0\),
+\begin{equation}\label{eq:quant}
+ \Delta\ge s(b-1),\qquad
+ \frac{\Delta}{\sigma}\le\frac{N}{\sqrt d},\qquad
+ \sigma\ge s\sqrt D,\qquad
+ \E e^{-\lambda V}\ge p F(\lambda s(1-p)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the quantile function \(q\) of \(V\), let \(I=f_V\circ q\).
+On \((0,1)\), \(q'=1/I\), and \(I\) is concave since its right
+derivative is \((\log f_V)'_+\circ q\). Thus \(I(u)/u\) is
+nonincreasing and \(I(u)/(1-u)\) is nondecreasing.
+Integration on either side of \(q(p)=0\) gives
+\(q(u)\ge s\log(u/p)\), proving the mean bound.
+
+For the upper bound on \(\Delta/\sigma\), let \(Y=(\Delta-V)/\sigma\),
+\(t=\Delta/\sigma\), and take a mean-one exponential variable \(E\).
+Write \(Y=\phi(E)\) in distribution with
+\(\phi(x)=q_Y(1-e^{-x})\), where \(q_Y\) is the quantile of \(Y\).
+The second profile ratio applied to \(Y\) gives concavity of \(\phi\),
+and \(\phi(b)=t\). Set \(R=(t-\phi(E))_+\), \(B=(b-E)_+\).
+Then \(\E R\ge t\) and \(\Var R\le1\) by the Lipschitz property
+applied to two independent copies. On \(E<b\), the ratio \(R/B\)
+is nonincreasing by concavity. Hence \(R/\E R-B/\E B\) changes
+sign at most once, from positive to negative, and has integral zero.
+Multiplying by the nonincreasing sum \(R/\E R+B/\E B\) gives
+nonnegative integral. Since \(\E B=N\) and \(\Var B=d\),
+\[
+ \frac1{t^2}\ge\frac{\Var R}{(\E R)^2}
+       \ge\frac{\Var B}{(\E B)^2}=\frac{d}{N^2}.
+\]
+
+For the two remaining estimates subtract from \(q(u)\) the function
+\(sL(u)\), where
+\[
+ L(u)=\begin{cases}
+ (1-p)(u-p)/p,&u<p,\\
+ \log(u/p),&u\ge p .
+ \end{cases}
+\]
+Above \(p\), \(q'(u)\ge s/u\). Below \(p\),
+\(q'(u)\ge s(1-p)/(p(1-u))\). The remainder is therefore
+nondecreasing and vanishes at \(p\). For uniform \(U\) on \((0,1)\),
+the positive part of \(L(U)\) has the law of \(B\), while its
+negative part has first two moments \(p(1-p)/2\) and
+\(p(1-p)^2/3\). Thus \(\Var L(U)=D\). Nonnegative covariance of
+\(L\) with the remainder gives the variance bound. Integrating
+\(e^{-\lambda s L(u)}\) below \(p\), where \(q(u)\le sL(u)\),
+gives the last bound.
+\end{proof}
+
+\subsection{Centered transforms and separation}
+
+For any bounded centered variable \(X\) with log-concave density and
+standard deviation \(s>0\),
+\begin{equation}\label{eq:center}
+ \log\E e^{\lambda X}\le-\log(1-|\lambda|s)-|\lambda|s,
+ \qquad |\lambda|s<1 .
+\end{equation}
+Indeed, compare the standardized density with that of \(E-1\).
+Their difference matches zero in moments through degree two and has
+at most three sign changes. It is nonnegative to the left of \(-1\),
+and on \((-1,\infty)\) the set on which the first density exceeds
+the second is an interval by log-concavity. Fewer than three changes
+would give a polynomial of degree at most two with roots at the
+changes whose integral against the difference is nonzero. The difference
+ends negative, so integration against the monic cubic with these roots
+bounds the standardized third moment above by \(2\). Reflection gives
+the lower bound \(-2\).
+
+For \(K(\lambda)=\log\E e^{\lambda X}\), the derivatives \(K''\)
+and \(K'''\) are the variance and third central moment under exponential
+tilting, which preserves log-concavity. Thus
+\(\lvert((K'')^{-1/2})'\rvert\le1\). Integrating
+\(K''(\lambda)\le s^2/(1-|\lambda|s)^2\) twice proves~\eqref{eq:center}.
+
+We also need the following separation estimate for every step \(X\)
+between consecutive labels in height order. Writing \(g=\E X\), we have
+\begin{equation}\label{eq:sep}
+ \sd(X)\le g/\tau,\qquad \tau=.237 .
+\end{equation}
+Here is the argument of~\cite[Lemma 3.2]{PW} specialized to \(a=.29\).
+Write \(m'=-\log a-1\). The exponential checks in
+Section~\ref{sec:verify} give \(\tau<m'<a\).
+Subtract the nonnegative \(a\)-quantile and scale by a positive factor
+to make the density there equal to \(a\). This only decreases the
+mean relative to the standard deviation. The normalized quantile is
+at least \(Y_0(u)=\log(u/a)\) by the profile argument above.
+Replacing it by \(Y_0\) below \(a\) decreases the mean, which stays
+positive, and increases the second moment, hence also the variance.
+
+Write the modified quantile as \(Y_0+R\). Above \(a\) the excess \(R\)
+is nonnegative and nondecreasing with
+\((1-u)R'(u)\le(1-a)/a\) by the two profile ratios. Below \(a\) it
+is zero. With \(L=\int_0^1R\), integration by parts gives
+\[
+ \int_0^1 R^2=2\int_0^1(1-u)RR'\le 2(1-a)L/a.
+\]
+Since \(Y_0\) has mean \(m'\), variance one and \(Y_0-m'\le1\),
+the modified variance is at most \(1+2L/a-L^2\).
+The inequality
+\((m'+L)^2\ge(m')^2(1+2L/a-L^2)\) follows from \(m'<a\)
+and proves~\eqref{eq:sep}.
+
+\subsection{Two upper bounds for a step}\label{sec:step}
+
+Write \(X=Z_v-Z_u\), \(D=f(v)-f(u)\), and \(g=\E X\).
+A positive variable with log-concave density and support starting at zero
+is dominated in convex order by an exponential of the same mean.
+Indeed its log survival is concave by~\cite{Pre}. Subtracting the
+log survival of the exponential gives a concave function starting at
+zero. The survival difference thus changes sign at most once from
+positive to negative and integrates to zero. Integration against the
+increasing derivative of a convex test function gives the comparison
+whenever the expectations are finite. The supports of the nonempty
+halves of a coordinate gap reach zero by contraction towards a constant
+point. For a comparable step we obtain
+\[
+       \Var X\le g^2,\qquad \E e^{-\lambda X}\le(1+\lambda g)^{-1}.
+\]
+
+For an incomparable step use \(p=\PP(D<0)\) and denote by
+\(b=\E[-D\mid D<0]=\E[-X\mid X<0]\) the conditional reverse mean
+only in this subsection. By~\eqref{eq:surv}, \(1\le b\le1/t\).
+Comparing the two halves separately, with positive conditional mean
+\((g+pb)/(1-p)\), gives for \(0<\lambda b<1\)
+\begin{equation}\label{eq:basic}
+ \begin{aligned}
+ \Var X&\le\frac{(1+p)g^2+4pgb+2pb^2}{1-p},\\
+ \E e^{-\lambda X}&\le
+ \frac{(1-p)^2}{1-p+\lambda(g+pb)}+\frac p{1-\lambda b}.
+ \end{aligned}
+\end{equation}
+Both expressions increase in \(p,b\). For the second set
+\(x=(1-p)/(1-p+\lambda(g+pb))\), \(y=1-\lambda b\).
+The derivatives in \(p,b\) are \((1-xy)^2/y\) and
+\(\lambda p(1/y^2-x^2)\), respectively.
+
+To retain the first positive spacing as in~\cite{Agu}, put
+\[
+ a_1=\PP(D=1)=pt\le p/b,\qquad
+ H=1-p-a_1,\qquad J=g+pb-(1-p).
+\]
+Given \(D\ge2\), the positive integer \(D-1\) has mean \(J/H\)
+and log-concave masses by Kahn--Saks applied after imposing \(u<v\).
+It is dominated in convex order by a positive geometric variable of
+the same mean. Its survival divided by the geometric survival is
+log-concave and starts at one, so the difference of the survivals
+crosses at most once from positive to negative. Their sums coincide.
+Summation against successive increments of a convex function proves
+the claim. At mean one the variable is constant. Here \(H\ge1-2p>0\).
+
+Conditional on \(D=k>0\), the scaled beta spacing has second moment
+at most \(k(k+1)\), and its transform is at most \((1+\lambda)^{-k}\).
+For the latter multiply the unscaled beta variable by an independent
+unit-rate gamma variable of shape \(n+1\). The product has gamma law
+of shape \(k\), so Jensen's inequality conditional on the beta variable
+gives the bound. A positive geometric variable of mean \(z\) has second
+moment \(2z^2-z\) and generating function \(u/(z-(z-1)u)\).
+Applying the comparison with \(z=J/H\), and keeping the exponential
+bound on the negative half, gives
+\begin{equation}\label{eq:refined}
+ \begin{aligned}
+ \Var X&\le 2g+2pb+2J^2/H+2pb^2-g^2,\\
+ \E e^{-\lambda X}&\le
+ \frac{a_1+H^2/(H+\lambda J)}{1+\lambda}+\frac p{1-\lambda b}.
+ \end{aligned}
+\end{equation}
+
+Both bounds increase with \(a_1\), so replace \(a_1\) by \(p/b\).
+For the second bound write the positive contribution as
+\((1-p-\phi(H,\lambda J))/(1+\lambda)\), where
+\(\phi(s,t)=st/(s+t)\) is jointly concave and nondecreasing with both
+partials in \([0,1]\). At fixed \(b\), increasing \(p\) decreases \(H\)
+and increases \(\lambda J\) at rate \(\lambda(b+1)\). The derivative
+of the full transform bound is at least
+\[
+ (1-\lambda b)^{-1}-[1+\lambda(b+1)]/(1+\lambda)\ge0.
+\]
+The variance bound increases too, since \(J\ge0\) increases and \(H\)
+decreases. Replace \(p\) by \(a\).
+
+At the cap \(H=1-a-a/b>0\) is concave in \(b\), and
+\(J\ge g_0+2a-1>0\). Both bounds in~\eqref{eq:refined} are convex
+in \(b\). For the first use joint convexity of \(J^2/H\) and its
+decrease in \(H\). For the second use concavity and monotonicity of
+\(\phi\) and convexity of \(1/(1-\lambda b)\).
+Thus for \(1\le b\le B\) take the larger endpoint value of each refined
+bound, then the smaller of that value and~\eqref{eq:basic} at \(B\).
+The variance bounds increase in \(g\), and the transform bounds decrease.
+For the refined variance this follows from the derivative
+\(2+4J/H-2g\), using \(J\ge g-1\) for \(g\ge1\).
+
+\section{Reversal versus adjacency}\label{sec:ratio}
+
+Fix \(w=v_{m+1+l}\paral y\), with \(l\ge1\), and set
+\[
+ V=Z_w-Z_y,\qquad p=\PP(V<0),\qquad q_w=\PP(f(w)=f(y)+1).
+\]
+Return to \(b=-\log p\) and the notation of Lemma~\ref{lem:quant}.
+By the spacing density at zero,
+\(p=s\,nq_w/(n+1)\). To prove~\eqref{eq:ratio} suppose for a
+contradiction that \(s\ge\rho M\).
+
+The \(l\) consecutive differences \(X_i\) from \(y\) to \(w\) have
+means \(g_i\) satisfying
+\[
+ g_0\le g_i\le G=1+2M,\qquad
+ \Delta=\sum_i g_i\le l+1-g_0 .
+\]
+Indeed \(d_{m+1}\ge M-(1-g_0)\). This accounts for the cost of
+starting at \(y\). We have \(b\ge b_0=1.237\) since \(e^{-b_0}>a\).
+Whenever \(b\ge B\ge b_0\), Lemma~\ref{lem:quant} implies
+\begin{equation}\label{eq:eps}
+ \frac{l}{\Delta}\ge1-\eps_B,\qquad
+ \eps_B=\frac{1-g_0}{\rho M_0(B-1)} .
+\end{equation}
+
+\subsection{Summing the variance bounds}
+
+With \(A=3.5\) define
+\[
+ S_G=\frac{G^2/\tau^2-A}{G-g_0},\qquad K_\eta(G)=A+\eta S_G .
+\]
+We claim \(\Var X_i\le A+S_G(g_i-g_0)\). Through \(g_i=3.4\)
+the rational check in Section~\ref{sec:grid} uses \(S_{3.4}\).
+The slope \(S_G\) increases for \(G\ge3.4>2g_0\).
+On \([3.4,G]\) the line dominates \(g_i^2/\tau^2\) at both
+endpoints, hence throughout by convexity. Apply~\eqref{eq:sep}.
+Since \(A-g_0 S_G<0\), summing and using~\eqref{eq:eps} yields
+\begin{equation}\label{eq:var}
+ \sigma^2\le\sum_i\Var X_i\le
+ \big[A+S_G(1-g_0+g_0\eps_B)\big]\Delta\le K_\eta(G)\Delta
+\end{equation}
+with \((B,\eta)=(b_0,.107)\) or \((2.7,.098)\) when \(b\ge B\).
+We discarded the nonpositive term \(-A\eps_B\Delta\).
+
+For either \(\eta\), both \(K_\eta(G)/G\) and \(K_\eta(G)/M\)
+decrease for \(G\ge3.4\). Indeed
+\[
+ K_\eta(G)=A\frac{G-g_0-\eta}{G-g_0}
+            +\frac{\eta G^2}{\tau^2(G-g_0)}.
+\]
+After division by \(G\), the derivative of the first term has sign
+given by \(-G^2+2(g_0+\eta)G-g_0(g_0+\eta)<0\), since
+\(g_0+\eta<1.02\). The second term divided by \(G\) decreases
+directly, and \(G/M=2+1/M\) decreases too.
+
+Put \(K=K_{.107}(3.4)/M_0\). Then \(\sigma^2\le KM\Delta\).
+Combining both standard deviation estimates in~\eqref{eq:quant},
+for \(b_0\le b\le2.7\) we obtain
+\begin{equation}\label{eq:tailgrid}
+ \rho\le\frac{s}{M}\le\frac{KN}{\sqrt{dD}}<\rho .
+\end{equation}
+Section~\ref{sec:grid} describes the check of the strict inequality.
+It remains to treat \(b>2.7\).
+
+\subsection{Summing the transform bounds}
+
+We seek \(\lambda,r,\ell>0\) such that
+\begin{equation}\label{eq:lap}
+ \log\E e^{-\lambda V}\le-r\Delta/M,\qquad \lambda M\ge\ell .
+\end{equation}
+For \(M_0\le M\le 2.75\), Table~\ref{tab:bands} gives the parameters
+for each interval \([M_L,M_R]\). Section~\ref{sec:grid} verifies
+\[
+ \log\E e^{-\lambda X_i}\le-I+C(g_i-g_0),
+ \qquad g_0\le g_i\le1+2M_R .
+\]
+\begin{table}[htbp]
+\centering
+\caption{Parameters for the step transform, with exact decimal entries.}
+\label{tab:bands}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\(M_L\)&\(M_R\)&\(\lambda\)&\(I\)&\(C\)\\
+\midrule
+1.20&1.24&.0572&.04630&.1431\\
+1.24&1.29&.0554&.04500&.1400\\
+1.29&1.35&.0526&.04295&.1263\\
+1.35&1.43&.0500&.04100&.1190\\
+1.43&1.53&.0470&.03880&.1103\\
+1.53&1.65&.0434&.03600&.0978\\
+1.65&1.82&.0402&.03355&.0923\\
+1.82&2.05&.0364&.03060&.0848\\
+2.05&2.35&.0322&.02725&.0748\\
+2.35&2.75&.0280&.02385&.0651\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+By~\eqref{eq:pivot} and~\eqref{eq:eps}, retaining both terms in
+the intercept gives
+\[
+ \begin{aligned}
+ \log\E e^{-\lambda V}
+ &\le C\Delta-(I+Cg_0)l\\
+ &\le \big[-I+C\big(1-g_0+(g_0+I/C)\eps_{2.7}\big)\big]\Delta\\
+ &\le (-I+.098C)\Delta .
+ \end{aligned}
+\]
+The last comparison holds in each row. Thus~\eqref{eq:lap} holds with
+\(r=M_L(I-.098C)\) and \(\ell=M_L\lambda\).
+
+For \(M\ge2.75\) take \(u=.68\) and \(\lambda=u\tau/G\). By
+\eqref{eq:sep}, \(\lambda\sd(X_i)\le u\). The series for
+\((-\log(1-z)-z)/z^2\) has nonnegative coefficients and its value at
+\(u\) is at most one. By~\eqref{eq:center} the centered log transform
+of each step is therefore at most \(\lambda^2\Var X_i\).
+Combine~\eqref{eq:pivot} and~\eqref{eq:var} with \(\eta=.098\)
+to bound the log transform of \(V\) by
+\(-\lambda\Delta(1-\lambda K_{.098}(G))\). By the monotonicity
+above we may take
+\[
+ \ell=\frac{u\tau\cdot2.75}{6.5},\qquad
+ r=\ell\left(1-\frac{u\tau K_{.098}(6.5)}{6.5}\right).
+\]
+
+Finally, combining~\eqref{eq:quant} and~\eqref{eq:lap} gives
+\[
+ b\ge\rho r(b-1)+\log F\big(\rho\ell(1-e^{-b})\big).
+\]
+In all eleven ranges the checker verifies \(\rho r>1\) and that the
+right side exceeds \(2.7\) at \(b=2.7\). Its excess over \(b\)
+increases thereafter, a contradiction. This proves \(s<\rho M\),
+hence~\eqref{eq:ratio}, completing the argument.
+
+\section{Exact verification}\label{sec:verify}
+
+\subsection{Rational enclosures and interval checks}\label{sec:grid}
+
+For \(x\ge0\) use the Taylor polynomials of degrees 31 and 32 as
+lower and upper bounds for \(e^{-x}\), respectively, by the sign
+of the remainder. For \(e^x\) use the degree-16 lower bound.
+For \(F(x)\) integrate that polynomial termwise to obtain
+\[
+               F(x)\ge\sum_{j=0}^{16}\frac{x^j}{(j+1)!}.
+\]
+In particular the checker establishes \(e^{-1.237}>.29>e^{-1.29}\)
+and \(e^{-(u+u^2)}<1-u\) at \(u=.68\).
+
+For the step estimates take consecutive cells \([L,R]\) of width
+\(.002\) starting at \(g_0\), until the relevant upper endpoint is
+covered. For each cell find \(t_*\) on the grid
+\(\{250,\ldots,10000\}/10000\) with \(H(a,t_*)>R\), checking the
+strict inequality directly. Thus the conditional reverse mean for an
+incomparable step is at most \(1/t_*\). Apply Section~\ref{sec:step}
+with that upper bound, evaluating variance at \(R\) and transform at
+\(L\), checking \(\lambda/t_*<1\). Include the comparable bounds
+\(R^2\) and \(1/(1+\lambda\max(1,L))\) by taking maxima.
+Compare with \(A+S_{3.4}(L-g_0)\) through \(3.4\), and with
+\(\exp(-I+C(L-g_0))\) through \(1+2M_R\) for each row of
+Table~\ref{tab:bands}. Both majorants increase throughout their cells.
+
+For~\eqref{eq:tailgrid} divide \([1.237,2.7]\) into \(1{,}463\)
+intervals of width \(.001\). Since \(N'=1-p\) and \(d'=2pN\),
+both are increasing. Bound \(N\) above at the right endpoint and
+\(d\) below at the left. In the other terms of \(D\) bound each
+positive factor below separately, using the right endpoint for
+\(p\) and the left for \(N,1-p,4-3p\). Check positivity and
+\((KN)^2<\rho^2dD\) with these enclosures. For the last comparison
+in each of the eleven ranges, put \(B=2.7\) and check
+\[
+ e^{-[B-\rho r(B-1)]}F\big(\rho\ell(1-e^{-B})\big)>1
+\]
+using lower bounds for both factors.
+
+\subsection{Reproduction}
+
+With Python 3.10 or later, run the following command in the directory
+of the accompanying files, with assertions enabled.
+\begin{center}
+\texttt{python3 -B verify\_poset\_029.py}
+\end{center}
+The verifier uses the Python standard library. The four parts are
+summarized below.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Verifier & Finite checks\\
+\midrule
+\file{verify_poset_boundary_drift.py} & 29 rows and \(250{,}250\) cutoff vectors\\
+\file{verify_poset_peak_path.py} & 23 exclusions over \(11{,}131\) orbits\\
+\file{verify_poset_exterior.py} & 392 terms over 405 orbits\\
+\file{verify_poset_peak_ratio.py} & Ten bounded intervals and one unbounded range\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two JSON files specified in Sections~\ref{sec:path}
+and~\ref{sec:outside} contain integer weights. The modules
+\file{verify_poset_0278.py} and \file{verify_poset_02784.py}
+provide arithmetic functions. Their earlier balance results are not
+premises. An optional independent arithmetic check is available as
+\file{audit_poset_029_helpers.py}. It reconstructs packed masses and
+uses separate evaluations of the moment and transform bounds.
+
+The computations certify finite inequalities. The reductions to these
+inequalities, including the combinatorial injections, conditioning
+arguments and analytic comparisons, require mathematical review.
+The theorem leaves the \(1/3\)--\(2/3\) conjecture open.
+
+\begin{thebibliography}{ACPP}
+\raggedright
+\bibitem[Agu]{Agu}
+A. Aguilera,
+\href{https://doi.org/10.5281/zenodo.24853009}{An explicit improvement of the
+Brightwell--Felsner--Trotter bound}, Zenodo preprint (2026),
+doi:10.5281/zenodo.24853009.
+
+\bibitem[ACPP]{ACPP}
+M. Aires, S. H. Chan, I. Pak and G. Panova,
+Breaking the infinite barrier in the \(1/3\)--\(2/3\) conjecture,
+\href{https://arxiv.org/abs/2609.30888v2}{arXiv:2609.30888v2} (2026).
+
+\bibitem[BFT]{BFT}
+G. R. Brightwell, S. Felsner and W. T. Trotter,
+\href{https://trotter.math.gatech.edu/papers/97.pdf}{Balancing pairs and
+the cross product conjecture}, \emph{Order} \textbf{12} (1995), 327--349.
+
+\bibitem[FKG]{FKG}
+C. M. Fortuin, P. W. Kasteleyn and J. Ginibre,
+Correlation inequalities on some partially ordered sets,
+\emph{Comm. Math. Phys.} \textbf{22} (1971), 89--103.
+
+\bibitem[KS]{KS}
+J. Kahn and M. Saks, Balancing poset extensions,
+\emph{Order} \textbf{1} (1984), 113--126.
+
+\bibitem[PW]{PW}
+Q. Peng and P. Wu,
+\href{https://doi.org/10.5281/zenodo.25032636}{An explicit unconditional
+improvement to the Brightwell--Felsner--Trotter bound for the
+\(1/3\)--\(2/3\) conjecture}, Zenodo preprint (2026),
+doi:10.5281/zenodo.25032636.
+
+\bibitem[Pre]{Pre}
+A. Prékopa, On logarithmic concave measures and functions,
+\emph{Acta Sci. Math. (Szeged)} \textbf{34} (1973), 335--343.
+
+\bibitem[Sta]{Sta}
+R. P. Stanley, Two poset polytopes,
+\emph{Discrete Comput. Geom.} \textbf{1} (1986), 9--23.
+\end{thebibliography}
+\end{document}
